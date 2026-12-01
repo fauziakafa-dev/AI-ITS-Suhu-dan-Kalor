@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-ITS Suhu dan Kalor - AI Intelligent Tutoring System</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef6ff',
+              100: '#e0edff',
+              200: '#c7dffe',
+              300: '#a0c9fd',
+              400: '#70a7fa',
+              500: '#4380f6',
+              600: '#2b5ff0',
+              700: '#1d48dd',
+              800: '#1e3cb2',
+              900: '#1e368c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 h-full flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+  <!-- ================= TOP HEADER (Muncul di semua halaman kecuali Login) ================= -->
+  <header id="main-header" class="hidden bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 px-4 py-3 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Back & Title -->
+      <div class="flex items-center space-x-3">
+        <button id="btn-header-back" onclick="navigateBack()" class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition shadow-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div>
+          <h1 id="header-title" class="font-bold text-slate-800 text-base sm:text-lg leading-tight">Beranda</h1>
+          <p id="header-subtitle" class="text-xs text-slate-500 hidden sm:block">AI Intelligent Tutoring System - Suhu dan Kalor</p>
+        </div>
+      </div>
+
+      <!-- User Profile Quick Badge & Home Button -->
+      <div class="flex items-center space-x-2 sm:space-x-4">
+        <button onclick="navigateTo('screen-beranda')" class="w-9 h-9 flex items-center justify-center rounded-full bg-brand-50 text-brand-600 hover:bg-brand-100 transition" title="Ke Beranda">
+          <i class="fa-solid fa-house"></i>
+        </button>
+        <button onclick="navigateTo('screen-profil')" class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 p-1.5 pr-3 rounded-full transition">
+          <div class="w-7 h-7 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center text-xs">
+            <span id="user-initial">S</span>
+          </div>
+          <div class="text-left hidden md:block">
+            <span id="header-user-name" class="block text-xs font-semibold text-slate-700 leading-tight">Siswa</span>
+            <span id="header-user-class" class="block text-[10px] text-slate-400">Kelas XI</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTAINER FOR SCREENS ================= -->
+  <main class="flex-grow p-4 sm:p-6 lg:p-8 flex items-center justify-center overflow-y-auto">
+    <div class="w-full max-w-6xl mx-auto">
+
+      <!-- ================= 1. HALAMAN LOGIN ================= -->
+      <section id="screen-login" class="screen flex items-center justify-center py-6">
+        <div class="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center space-y-6">
+          
+          <!-- Logo & Header -->
+          <div class="flex flex-col items-center space-y-2">
+            <div class="w-20 h-20 bg-gradient-to-tr from-brand-600 to-cyan-400 rounded-3xl flex items-center justify-center shadow-lg shadow-brand-500/20 text-white text-3xl">
+              <i class="fa-solid fa-atom animate-spin-slow"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight mt-2">AI-ITS</h2>
+            <p class="text-sm font-semibold text-brand-600">Suhu dan Kalor</p>
+            <p class="text-xs text-slate-400 italic max-w-xs">"Belajar Mandiri, Berpikir Kritis, Raih Prestasi"</p>
+          </div>
+
+          <!-- Form Input -->
+          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4 text-left">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Siswa</label>
+              <div class="relative">
+                <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                <input type="text" id="input-nama" required placeholder="Masukkan nama lengkap" class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas</label>
+              <div class="relative">
+                <i class="fa-solid fa-graduation-cap absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                <select id="input-kelas" required class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition text-slate-700">
+                  <option value="XI IPA 1">Kelas XI IPA 1</option>
+                  <option value="XI IPA 2">Kelas XI IPA 2</option>
+                  <option value="X IPA">Kelas X IPA</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                <input type="password" id="input-password" required placeholder="••••••••" value="123456" class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-600 to-cyan-600 hover:from-brand-700 hover:to-cyan-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/25 transition transform active:scale-95 flex items-center justify-center space-x-2">
+              <span>Masuk</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </form>
+
+          <div class="text-[11px] text-slate-400 border-t border-slate-100 pt-4">
+            <p><strong>Tujuan:</strong> Mengidentifikasi pengguna aplikasi.</p>
+            <p><strong>Fungsi:</strong> Login dengan identitas siswa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. HALAMAN BERANDA ================= -->
+      <section id="screen-beranda" class="screen space-y-6 hidden">
+        <!-- Banner Selamat Datang -->
+        <div class="bg-gradient-to-r from-brand-600 via-indigo-600 to-cyan-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase">AI-ITS Tutoring Platform</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Selamat datang, <span id="welcome-user-name">Siswa</span>! 👋</h2>
+            <p class="text-brand-100 text-xs sm:text-sm max-w-xl">Siap meningkatkan kemampuan berpikir kritis Anda pada materi <strong>Suhu dan Kalor</strong>? Pilih menu pembelajaran di bawah untuk memulai.</p>
+          </div>
+          <!-- Robot Mascot Avatar -->
+          <div class="w-28 h-28 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 flex flex-col items-center justify-center p-3 text-center shrink-0 shadow-inner">
+            <i class="fa-solid fa-robot text-4xl text-cyan-300 mb-1 animate-bounce"></i>
+            <span class="text-[10px] font-bold text-white tracking-wider uppercase">AI Tutor Ready</span>
+          </div>
+        </div>
+
+        <!-- Menu Utama Grid (6 Menu) -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+          <!-- 1. Petunjuk Penggunaan -->
+          <button onclick="navigateTo('screen-petunjuk')" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-lg transition text-left flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition flex items-center justify-center text-xl">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 group-hover:text-brand-600 transition text-sm sm:text-base">Petunjuk Penggunaan</h3>
+              <p class="text-xs text-slate-400 mt-1">Panduan langkah penggunaan aplikasi</p>
+            </div>
+          </button>
+
+          <!-- 2. Tujuan Pembelajaran -->
+          <button onclick="navigateTo('screen-tujuan')" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-lg transition text-left flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition flex items-center justify-center text-xl">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 group-hover:text-brand-600 transition text-sm sm:text-base">Tujuan Pembelajaran</h3>
+              <p class="text-xs text-slate-400 mt-1">Capaian & indikator berpikir kritis</p>
+            </div>
+          </button>
+
+          <!-- 3. Materi -->
+          <button onclick="navigateTo('screen-materi')" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-lg transition text-left flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white transition flex items-center justify-center text-xl">
+              <i class="fa-solid fa-temperature-three-quarters"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 group-hover:text-brand-600 transition text-sm sm:text-base">Materi Suhu & Kalor</h3>
+              <p class="text-xs text-slate-400 mt-1">Modul interaktif, Azas Black & Perpindahan</p>
+            </div>
+          </button>
+
+          <!-- 4. AI Tutor -->
+          <button onclick="navigateTo('screen-aitutor')" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-lg transition text-left flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition flex items-center justify-center text-xl">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 group-hover:text-brand-600 transition text-sm sm:text-base">AI Tutor Interaktif</h3>
+              <p class="text-xs text-slate-400 mt-1">Tanya jawab cerdas berpemandu AI</p>
+            </div>
+          </button>
+
+          <!-- 5. Latihan Soal -->
+          <button onclick="navigateTo('screen-latihan')" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-lg transition text-left flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition flex items-center justify-center text-xl">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 group-hover:text-brand-600 transition text-sm sm:text-base">Latihan Soal Kritis</h3>
+              <p class="text-xs text-slate-400 mt-1">Studi kasus & feedback jawaban AI</p>
+            </div>
+          </button>
+
+          <!-- 6. Evaluasi -->
+          <button onclick="navigateTo('screen-evaluasi')" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-lg transition text-left flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition flex items-center justify-center text-xl">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 group-hover:text-brand-600 transition text-sm sm:text-base">Evaluasi Belajar</h3>
+              <p class="text-xs text-slate-400 mt-1">Kuis 10 Soal & Pengukuran Skor</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Bottom Card: Hasil Belajar Quick Bar -->
+        <div onclick="navigateTo('screen-hasil')" class="cursor-pointer bg-gradient-to-r from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-700 text-white p-5 rounded-2xl shadow-md flex items-center justify-between transition">
+          <div class="flex items-center space-x-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm sm:text-base">Hasil Belajar & Sertifikat</h4>
+              <p class="text-xs text-slate-400">Lihat skor evaluasi dan unduh resume progres belajar Anda.</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-slate-400"></i>
+        </div>
+      </section>
+
+      <!-- ================= 3. HALAMAN PETUNJUK PENGGUNAAN ================= -->
+      <section id="screen-petunjuk" class="screen space-y-6 max-w-4xl mx-auto hidden">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 space-y-6">
+          <div class="flex items-center space-x-3 border-b border-slate-100 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-800">Petunjuk Penggunaan Aplikasi</h2>
+              <p class="text-xs text-slate-500">Ikuti 6 alur utama pembelajaran berbasis AI-ITS di bawah ini</p>
+            </div>
+          </div>
+
+          <!-- Step Grid 1-6 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800">Login Identitas Siswa</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Masuk menggunakan nama dan kelas Anda untuk memulai sesi belajar.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800">Pelajari Materi yang Tersedia</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Pahami modul interaktif: suhu, pemuaian, Azas Black, dan perpindahan kalor.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800">Gunakan AI Tutor Interaktif</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Tanyakan konsep fisika yang belum dipahami kepada AI Tutor pintar secara bebas.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800">Kerjakan Latihan Soal Kritis</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Uji nalar Anda pada studi kasus kontekstual dan dapatkan feedback AI instant.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">5</span>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800">Ikuti Evaluasi Pembelajaran</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Kerjakan kuis pilihan ganda akhir untuk mengukur ketuntasan belajar Anda.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">6</span>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800">Lihat dan Simpan Hasil Belajar</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Pantau nilai akhir Anda dan simpan/cetak sertifikat hasil belajar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 text-center">
+            <button onclick="navigateTo('screen-beranda')" class="px-8 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 inline-flex items-center space-x-2">
+              <span>Mengerti</span>
+              <i class="fa-solid fa-check"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. HALAMAN TUJUAN PEMBELAJARAN ================= -->
+      <section id="screen-tujuan" class="screen space-y-6 max-w-4xl mx-auto hidden">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 space-y-6">
+          <div class="flex items-center space-x-3 border-b border-slate-100 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-800">Tujuan Pembelajaran</h2>
+              <p class="text-xs text-slate-500">Target & Kompetensi yang Diharapkan Dicapai Siswa</p>
+            </div>
+          </div>
+
+          <!-- Card Capaian -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <span class="text-[11px] uppercase font-bold tracking-wider text-brand-600">Capaian Pembelajaran</span>
+            <p class="text-sm font-semibold text-slate-800 leading-relaxed">
+              Memahami konsep suhu dan kalor serta penerapannya dalam kehidupan sehari-hari secara rasional dan ilmiah.
+            </p>
+          </div>
+
+          <!-- Card Tujuan -->
+          <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100 space-y-2">
+            <span class="text-[11px] uppercase font-bold tracking-wider text-blue-700">Tujuan Pembelajaran Spesifik</span>
+            <p class="text-sm font-semibold text-blue-950 leading-relaxed">
+              Setelah belajar menggunakan AI-ITS, siswa mampu menganalisis permasalahan suhu dan kalor dengan tepat.
+            </p>
+          </div>
+
+          <!-- Indikator Berpikir Kritis (4 Poin Storyboard) -->
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-800 text-sm">Indikator Berpikir Kritis yang Dilatihkan:</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                <span class="block text-brand-600 font-extrabold text-xs">1. Interpretasi</span>
+                <span class="text-[10px] text-slate-500">Memahami data & fenomena</span>
+              </div>
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                <span class="block text-brand-600 font-extrabold text-xs">2. Analisis</span>
+                <span class="text-[10px] text-slate-500">Mengidentifikasi hubungan sebab-akibat</span>
+              </div>
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                <span class="block text-brand-600 font-extrabold text-xs">3. Evaluasi</span>
+                <span class="text-[10px] text-slate-500">Menilai kebenaran argumen</span>
+              </div>
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                <span class="block text-brand-600 font-extrabold text-xs">4. Inferensi</span>
+                <span class="text-[10px] text-slate-500">Menarik kesimpulan logis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. HALAMAN MATERI SUHU DAN KALOR ================= -->
+      <section id="screen-materi" class="screen space-y-6 max-w-5xl mx-auto hidden">
+        <!-- Sub-materi Navigation Tabs -->
+        <div class="flex bg-slate-200 p-1.5 rounded-2xl text-xs font-bold text-slate-600 overflow-x-auto custom-scrollbar">
+          <button onclick="switchMateriTab('pengertian')" id="tab-pengertian" class="materi-tab flex-1 py-2.5 px-3 rounded-xl bg-white text-brand-600 shadow transition whitespace-nowrap">Pengertian Suhu</button>
+          <button onclick="switchMateriTab('skala')" id="tab-skala" class="materi-tab flex-1 py-2.5 px-3 rounded-xl hover:text-slate-900 transition whitespace-nowrap">Skala Suhu</button>
+          <button onclick="switchMateriTab('kalor-jenis')" id="tab-kalor-jenis" class="materi-tab flex-1 py-2.5 px-3 rounded-xl hover:text-slate-900 transition whitespace-nowrap">Kalor & Kalor Jenis</button>
+          <button onclick="switchMateriTab('azas-black')" id="tab-azas-black" class="materi-tab flex-1 py-2.5 px-3 rounded-xl hover:text-slate-900 transition whitespace-nowrap">Azas Black</button>
+          <button onclick="switchMateriTab('perpindahan')" id="tab-perpindahan" class="materi-tab flex-1 py-2.5 px-3 rounded-xl hover:text-slate-900 transition whitespace-nowrap">Perpindahan Kalor</button>
+          <button onclick="switchMateriTab('pemuaian')" id="tab-pemuaian" class="materi-tab flex-1 py-2.5 px-3 rounded-xl hover:text-slate-900 transition whitespace-nowrap">Pemuaian</button>
+        </div>
+
+        <!-- TAB CONTENT 1: PENGERTIAN -->
+        <div id="materi-pengertian" class="materi-content space-y-6">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-temperature-high"></i>
+              </div>
+              <h3 class="font-extrabold text-brand-600 text-base">Pengertian Suhu</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>Suhu</strong> adalah derajat panas atau dinginnya suatu benda. Benda yang panas memiliki suhu yang tinggi, sedangkan benda yang dingin memiliki suhu yang rendah. Alat untuk mengukur suhu secara kuantitatif dinamakan <strong>Termometer</strong>.
+            </p>
+            <div class="p-4 bg-brand-50 border border-brand-100 rounded-2xl flex items-center space-x-4">
+              <i class="fa-solid fa-snowflake text-3xl text-cyan-500"></i>
+              <div class="text-xs text-slate-700">
+                <strong class="block text-brand-600 font-bold mb-0.5">Contoh dalam kehidupan sehari-hari:</strong>
+                Suhu tubuh manusia normal berada pada kisaran <strong>36,5°C - 37°C</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 2: SKALA (Interactive Converter) -->
+        <div id="materi-skala" class="materi-content space-y-6 hidden">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-extrabold text-brand-600 text-base flex items-center space-x-2">
+              <i class="fa-solid fa-calculator"></i>
+              <span>Konverter Skala Suhu Interaktif</span>
+            </h3>
+            <p class="text-xs text-slate-500">Masukkan nilai suhu Celcius (°C) untuk mengonversinya ke Reamur (°R), Fahrenheit (°F), dan Kelvin (K):</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-2">
+              <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                <label class="block text-xs font-bold text-slate-500 mb-1">Celcius (°C)</label>
+                <input type="number" id="input-celcius" value="37" oninput="convertTemp()" class="w-full p-2.5 font-bold text-lg bg-white border border-slate-300 rounded-xl text-brand-600">
+              </div>
+              <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100">
+                <span class="block text-xs font-bold text-blue-600 mb-1">Reamur (°R)</span>
+                <span id="res-reamur" class="block font-bold text-xl text-blue-900 mt-2">29.6 °R</span>
+              </div>
+              <div class="p-4 bg-amber-50 rounded-2xl border border-amber-100">
+                <span class="block text-xs font-bold text-amber-600 mb-1">Fahrenheit (°F)</span>
+                <span id="res-fahrenheit" class="block font-bold text-xl text-amber-900 mt-2">98.6 °F</span>
+              </div>
+              <div class="p-4 bg-purple-50 rounded-2xl border border-purple-100">
+                <span class="block text-xs font-bold text-purple-600 mb-1">Kelvin (K)</span>
+                <span id="res-kelvin" class="block font-bold text-xl text-purple-900 mt-2">310.15 K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 3: KALOR & KALOR JENIS -->
+        <div id="materi-kalor-jenis" class="materi-content space-y-6 hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg">
+                  <i class="fa-solid fa-fire"></i>
+                </div>
+                <h3 class="font-extrabold text-brand-600 text-base">Kalor dan Kalor Jenis ($c$)</h3>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>Kalor ($Q$)</strong> adalah energi termal yang berpindah dari benda bersuhu tinggi ke benda bersuhu rendah. 
+                Banyaknya kalor dipengaruhi oleh massa ($m$), kalor jenis ($c$), dan perubahan suhu ($\Delta T$).
+              </p>
+              <div class="p-3 bg-brand-50 border border-brand-200 rounded-2xl text-center space-y-1">
+                <span class="text-xs text-slate-500 font-medium">Rumus Utama Kalor:</span>
+                <div class="font-mono text-base font-extrabold text-brand-600">Q = m · c · ΔT</div>
+              </div>
+            </div>
+
+            <!-- Interaktif Kalkulator Q -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+              <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                <i class="fa-solid fa-calculator text-brand-500"></i>
+                <span>Simulasi Kalkulasi Kalor</span>
+              </h4>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Massa ($m$) dalam kg:</label>
+                  <input type="number" id="calc-m" value="2" step="0.1" oninput="calculateQ()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Zat (Kalor Jenis $c$):</label>
+                  <select id="calc-c" onchange="calculateQ()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-700">
+                    <option value="4200" selected>Air (c = 4200 J/kg°C)</option>
+                    <option value="2100">Es (c = 2100 J/kg°C)</option>
+                    <option value="900">Aluminium (c = 900 J/kg°C)</option>
+                    <option value="450">Besi (c = 450 J/kg°C)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Perubahan Suhu ($\Delta T$) dalam °C:</label>
+                  <input type="number" id="calc-dt" value="30" oninput="calculateQ()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+                </div>
+              </div>
+              <div class="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-center">
+                <span class="text-[11px] text-amber-700 font-semibold block">Total Kalor ($Q$):</span>
+                <span id="res-q" class="text-lg font-extrabold text-amber-600">252,000 Joule</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 4: AZAS BLACK -->
+        <div id="materi-azas-black" class="materi-content space-y-6 hidden">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-extrabold text-brand-600 text-base">Prinsip Azas Black</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <em>"Pada pencampuran dua zat, jumlah kalor yang dilepas oleh zat yang suhunya lebih tinggi sama dengan jumlah kalor yang diterima oleh zat yang suhunya lebih rendah."</em>
+            </p>
+            <div class="p-4 bg-purple-50 border border-purple-200 rounded-2xl text-center font-mono text-base font-extrabold text-purple-700">
+              Q_lepas = Q_terima
+            </div>
+            
+            <!-- Simulator Suhu Campuran -->
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
+              <h4 class="font-bold text-xs text-slate-700">Kalkulator Suhu Campuran ($T_c$) Air:</h4>
+              <div class="grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label class="block text-red-600 font-semibold">Air Panas ($m_1=1$kg, $T_1$ °C):</label>
+                  <input type="number" id="black-t1" value="80" oninput="simAzasBlack()" class="w-full p-2 border rounded-lg mt-1">
+                </div>
+                <div>
+                  <label class="block text-blue-600 font-semibold">Air Dingin ($m_2=1$kg, $T_2$ °C):</label>
+                  <input type="number" id="black-t2" value="20" oninput="simAzasBlack()" class="w-full p-2 border rounded-lg mt-1">
+                </div>
+              </div>
+              <div class="p-3 bg-purple-600 text-white rounded-xl text-center">
+                <span class="text-xs block">Suhu Akhir Campuran ($T_c$):</span>
+                <span id="res-tc" class="text-2xl font-extrabold">50.0 °C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 5: PERPINDAHAN KALOR -->
+        <div id="materi-perpindahan" class="materi-content space-y-6 hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+              <span class="font-extrabold text-brand-600 text-sm">1. Konduksi</span>
+              <p class="text-xs text-slate-500">Perpindahan kalor melalui zat perantara tanpa disertai perpindahan partikelnya (contoh: Ujung sendok logam terasa panas).</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+              <span class="font-extrabold text-brand-600 text-sm">2. Konveksi</span>
+              <p class="text-xs text-slate-500">Perpindahan kalor yang disertai perpindahan partikel zat perantaranya (contoh: Air mendidih memutar naik turun).</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+              <span class="font-extrabold text-brand-600 text-sm">3. Radiasi</span>
+              <p class="text-xs text-slate-500">Perpindahan kalor tanpa memerlukan medium perantara (contoh: Radiasi panas sinar matahari ke bumi).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 6: PEMUAIAN -->
+        <div id="materi-pemuaian" class="materi-content space-y-4 hidden">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-extrabold text-brand-600 text-base">Pemuaian Zat</h3>
+            <p class="text-xs text-slate-600">Pemuaian adalah pertambahan ukuran suatu zat (panjang, luas, atau volume) akibat pertambahan suhu.</p>
+            <ul class="text-xs text-slate-600 list-disc pl-5 space-y-1">
+              <li>Pemuaian Zat Padat (Panjang $\Delta L = L_0 \cdot \alpha \cdot \Delta T$)</li>
+              <li>Pemuaian Zat Cair (Volume)</li>
+              <li>Pemuaian Gas (Hukum Gay-Lussac)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. HALAMAN AI TUTOR ================= -->
+      <section id="screen-aitutor" class="screen space-y-4 max-w-4xl mx-auto hidden">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 flex flex-col h-[600px] overflow-hidden">
+          
+          <!-- Header AI Tutor -->
+          <div class="p-4 bg-gradient-to-r from-brand-600 to-indigo-600 text-white flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xl">
+                <i class="fa-solid fa-robot text-cyan-300"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">AI Tutor Suhu dan Kalor</h3>
+                <span class="text-[10px] text-cyan-200 flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online & Siap Membimbing
+                </span>
+              </div>
+            </div>
+            <button onclick="clearChat()" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition">Bersihkan Chat</button>
+          </div>
+
+          <!-- Quick Suggestion Buttons -->
+          <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex space-x-2 overflow-x-auto whitespace-nowrap text-xs custom-scrollbar">
+            <button onclick="askPreset('Mengapa sendok logam menjadi panas?')" class="bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-600 px-3 py-1.5 rounded-full font-semibold border border-slate-200 transition shrink-0">
+               Spoon Heat (Konduksi)
+            </button>
+            <button onclick="askPreset('Apa itu Azas Black?')" class="bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-600 px-3 py-1.5 rounded-full font-semibold border border-slate-200 transition shrink-0">
+              ⚖️ Azas Black
+            </button>
+            <button onclick="askPreset('Bagaimana cara kerja termometer?')" class="bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-600 px-3 py-1.5 rounded-full font-semibold border border-slate-200 transition shrink-0">
+              🌡️ Cara kerja Termometer
+            </button>
+          </div>
+
+          <!-- Chat Window Box -->
+          <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4 bg-slate-50/50">
+            <!-- Default Bot Welcome Message -->
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center shrink-0 text-xs">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm max-w-md text-xs text-slate-700 space-y-1">
+                <p class="font-bold text-brand-600">AI Tutor:</p>
+                <p>Halo! Apa yang ingin kamu pelajari hari ini tentang Suhu dan Kalor? Kamu bisa menanyakan fenomena fisika sehari-hari!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <form onsubmit="handleSendChat(event)" class="p-3 bg-white border-t border-slate-200 flex items-center space-x-2">
+            <input type="text" id="chat-input" placeholder="Tulis pertanyaanmu di sini..." class="flex-grow p-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <button type="submit" class="w-10 h-10 bg-brand-600 hover:bg-brand-700 text-white rounded-xl flex items-center justify-center transition shadow-md shrink-0">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= 7. HALAMAN LATIHAN SOAL BERPIKIR KRITIS ================= -->
+      <section id="screen-latihan" class="screen space-y-6 max-w-4xl mx-auto hidden">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <h2 class="text-xl font-extrabold text-slate-800">Latihan Soal Berpikir Kritis</h2>
+                <p class="text-xs text-slate-500">Studi Kasus Pembelajaran Kontekstual</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Soal HOTS</span>
+          </div>
+
+          <!-- Case Study Graphic Card -->
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-center space-x-6 py-2">
+              <div class="text-center">
+                <div class="w-16 h-20 bg-red-100 border-2 border-red-300 rounded-b-2xl flex items-end justify-center pb-2 text-xs font-bold text-red-600 shadow-sm">
+                  80°C
+                </div>
+                <span class="text-[11px] font-bold text-slate-600 mt-1 block">Gelas A</span>
+              </div>
+              <span class="text-xl font-bold text-slate-400">+</span>
+              <div class="text-center">
+                <div class="w-16 h-20 bg-blue-100 border-2 border-blue-300 rounded-b-2xl flex items-end justify-center pb-2 text-xs font-bold text-blue-600 shadow-sm">
+                  30°C
+                </div>
+                <span class="text-[11px] font-bold text-slate-600 mt-1 block">Gelas B</span>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+              Dua gelas berisi air dengan suhu berbeda: <strong>Gelas A memiliki suhu 80°C</strong>, sedangkan <strong>Gelas B 30°C</strong>. Keduanya dicampurkan ke dalam satu wadah. 
+              <br><br>
+              <strong>Pertanyaan Berpikir Kritis:</strong> Mengapa suhu akhir campuran tidak selalu sama dengan rata-rata kedua suhu awal (55°C)? Faktor apa saja yang mempengaruhinya? Jelaskan menggunakan prinsip Azas Black dan konsep massa zat.
+            </p>
+          </div>
+
+          <!-- Answer Input Area -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold text-slate-700">Jawaban Analisis Anda:</label>
+            <textarea id="latihan-jawaban" rows="4" placeholder="Ketikkan analisis & alasan ilmiah Anda di sini..." class="w-full p-3.5 text-xs bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"></textarea>
+            
+            <button onclick="checkCriticalAnswer()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Cek & Analisis Jawaban via AI</span>
+            </button>
+          </div>
+
+          <!-- AI Feedback Card Box -->
+          <div id="ai-latihan-feedback" class="hidden p-5 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-2 text-xs text-emerald-900">
+            <div class="font-bold flex items-center justify-between text-emerald-700">
+              <span class="flex items-center space-x-2">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Evaluasi AI Tutor (Indikator Berpikir Kritis):</span>
+              </span>
+              <span id="ai-latihan-rubrik" class="bg-emerald-200 text-emerald-800 px-2.5 py-0.5 rounded-full font-extrabold text-[10px]">Skor Penilaian: 90 / 100</span>
+            </div>
+            <p id="ai-latihan-text" class="leading-relaxed">...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8. HALAMAN EVALUASI (10 SOAL PG) ================= -->
+      <section id="screen-evaluasi" class="screen space-y-6 max-w-4xl mx-auto hidden">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 gap-3">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <div>
+                <h2 class="text-xl font-extrabold text-slate-800">Evaluasi Pembelajaran (10 Soal)</h2>
+                <p class="text-xs text-slate-500">Pilih jawaban yang paling tepat!</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span id="eval-progress" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full">Soal 1 / 10</span>
+            </div>
+          </div>
+
+          <!-- Question Numbers Grid Nav -->
+          <div id="eval-number-nav" class="flex flex-wrap gap-1.5 p-3 bg-slate-50 rounded-2xl border border-slate-200 justify-center">
+            <!-- Nav 1-10 generated by JS -->
+          </div>
+
+          <!-- Question Content Box -->
+          <div class="space-y-4 pt-2">
+            <p id="eval-question-text" class="text-sm font-bold text-slate-800 leading-relaxed">
+              1. Loading...
+            </p>
+
+            <div id="eval-options-container" class="space-y-2.5">
+              <!-- Options populated by JS -->
+            </div>
+          </div>
+
+          <!-- Pagination Controls -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button id="btn-eval-prev" onclick="prevEvalQuestion()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition disabled:opacity-50">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+            </button>
+            
+            <button id="btn-eval-next" onclick="nextEvalQuestion()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition">
+              Selanjutnya <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 9. HALAMAN HASIL BELAJAR ================= -->
+      <section id="screen-hasil" class="screen space-y-6 max-w-4xl mx-auto hidden">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100 space-y-6">
+          
+          <!-- Trophy Graphic -->
+          <div class="text-center space-y-2">
+            <div class="w-20 h-20 bg-gradient-to-tr from-amber-400 to-yellow-300 text-white rounded-full flex items-center justify-center mx-auto shadow-lg shadow-amber-500/30 text-3xl">
+              <i class="fa-solid fa-trophy animate-bounce"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-800">Hasil Belajar & Raport Pembelajaran</h2>
+            <p class="text-xs text-slate-400">Laporan Ketuntasan Materi Suhu dan Kalor Berbasis AI-ITS</p>
+          </div>
+
+          <!-- Identitas Siswa Card -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center text-xs gap-3">
+            <div>
+              <span class="text-slate-400 font-medium block">Nama Siswa:</span>
+              <span id="res-student-name" class="font-extrabold text-slate-800 text-sm">Siswa</span>
+            </div>
+            <div>
+              <span class="text-slate-400 font-medium block">Kelas:</span>
+              <span id="res-student-class" class="font-extrabold text-slate-800 text-sm">XI IPA 1</span>
+            </div>
+            <div>
+              <span class="text-slate-400 font-medium block">Status Ketuntasan:</span>
+              <span id="res-status-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">TUNTAS</span>
+            </div>
+          </div>
+
+          <!-- Dual Cards: Nilai Evaluasi PG & Nilai Latihan Kritis -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- 1. Ringkasan Kuis Evaluasi (10 Soal PG) -->
+            <div class="p-5 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-2xl border border-indigo-100 space-y-3">
+              <div class="flex items-center space-x-2 text-indigo-700">
+                <i class="fa-solid fa-clipboard-list text-base"></i>
+                <h3 class="font-bold text-sm">Evaluasi Pilihan Ganda (10 Soal)</h3>
+              </div>
+              <div class="flex justify-between items-end border-b border-indigo-100 pb-3">
+                <span class="text-xs text-slate-500 font-semibold">Skor Akhir Evaluasi:</span>
+                <span id="res-final-score" class="text-3xl font-black text-indigo-600">80</span>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between text-slate-600">
+                  <span class="flex items-center gap-1 text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Jawaban Benar:</span>
+                  <span id="res-correct-count" class="font-bold">8 Soal</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span class="flex items-center gap-1 text-rose-600 font-semibold"><i class="fa-solid fa-circle-xmark"></i> Jawaban Salah:</span>
+                  <span id="res-wrong-count" class="font-bold">2 Soal</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Ringkasan Lembar Nilai Berpikir Kritis -->
+            <div class="p-5 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl border border-emerald-100 space-y-3">
+              <div class="flex items-center space-x-2 text-emerald-700">
+                <i class="fa-solid fa-brain text-base"></i>
+                <h3 class="font-bold text-sm">Nilai Latihan Berpikir Kritis</h3>
+              </div>
+              <div class="flex justify-between items-end border-b border-emerald-100 pb-3">
+                <span class="text-xs text-slate-500 font-semibold">Skor Analisis AI:</span>
+                <span id="res-kritis-score" class="text-3xl font-black text-emerald-600">90</span>
+              </div>
+              <div class="space-y-1 text-[11px] text-slate-600">
+                <div class="flex justify-between">
+                  <span>Interpretasi & Analisis:</span>
+                  <span class="font-bold text-emerald-700">Sangat Baik</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Evaluasi & Inferensi:</span>
+                  <span class="font-bold text-emerald-700">Sangat Baik</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- LEMBAR NILAI DETIL LATIHAN BERPIKIR KRITIS -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h4 class="font-bold text-slate-800 text-xs flex items-center space-x-1.5">
+                <i class="fa-solid fa-file-signature text-brand-600"></i>
+                <span>Lembar Rincian Latihan Soal Berpikir Kritis Siswa</span>
+              </h4>
+              <span class="text-[10px] bg-brand-50 text-brand-600 font-bold px-2 py-0.5 rounded-md">Feedback Terverifikasi AI</span>
+            </div>
+
+            <div class="space-y-2">
+              <div>
+                <span class="font-semibold text-slate-500 block">Studi Kasus:</span>
+                <p class="text-slate-700 italic">Pencampuran air Gelas A (80°C) dan Gelas B (30°C) serta kesetimbangan suhu awal vs rata-rata.</p>
+              </div>
+
+              <div>
+                <span class="font-semibold text-slate-500 block">Jawaban Analisis Siswa:</span>
+                <p id="res-student-essay-answer" class="p-3 bg-white rounded-xl border border-slate-200 text-slate-800 font-mono text-[11px] leading-relaxed">
+                  (Belum mengisi latihan soal berpikir kritis)
+                </p>
+              </div>
+
+              <div>
+                <span class="font-semibold text-slate-500 block">Catatan & Feedback Penilaian AI Tutor:</span>
+                <p id="res-student-essay-feedback" class="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl text-emerald-950 leading-relaxed">
+                  Jawaban siswa akan dievaluasi otomatis berdasarkan indikator Interpretasi, Analisis, Evaluasi, dan Inferensi setelah tombol 'Cek Jawaban' ditekan di menu Latihan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Print / Save Action Buttons -->
+          <div class="flex justify-center space-x-3 pt-2">
+            <button onclick="window.print()" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md transition flex items-center space-x-2 text-xs">
+              <i class="fa-solid fa-print"></i>
+              <span>Simpan / Cetak Laporan PDF</span>
+            </button>
+            <button onclick="navigateTo('screen-beranda')" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition text-xs">
+              Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 10. HALAMAN PROFIL PENGEMBANG ================= -->
+      <section id="screen-profil" class="screen space-y-6 max-w-3xl mx-auto hidden">
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 text-center space-y-6">
+          <div class="w-20 h-20 bg-brand-600 text-white rounded-3xl flex items-center justify-center mx-auto shadow-lg text-3xl">
+            <i class="fa-solid fa-atom"></i>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-800">AI-ITS Suhu dan Kalor</h2>
+            <p class="text-xs text-brand-600 font-semibold mt-1">AI Intelligent Tutoring System</p>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 max-w-md mx-auto space-y-3 text-left text-xs">
+            <div class="flex justify-between py-1 border-b border-slate-200">
+              <span class="text-slate-500 font-semibold">Pengembang:</span>
+              <span class="font-extrabold text-slate-800">Khayatul Fauziah</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-slate-200">
+              <span class="text-slate-500 font-semibold">Institusi:</span>
+              <span class="font-extrabold text-slate-800">SMA Takhassus Al-Qur'an</span>
+            </div>
+            <div class="py-1">
+              <span class="text-slate-500 font-semibold block mb-1">Deskripsi Aplikasi:</span>
+              <p class="text-slate-700 leading-relaxed">
+                Aplikasi pembelajaran berbasis AI untuk meningkatkan kemampuan berpikir kritis siswa pada materi Suhu dan Kalor melalui pendekatan berstruktur dan bimbingan tutor interaktif.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="navigateTo('screen-beranda')" class="px-8 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+            Tutup Informasi Profil
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= BOTTOM FLOW NAVIGATION BAR (10 ALUR STORYBOARD) ================= -->
+  <footer id="main-flow-nav" class="hidden bg-white/90 backdrop-blur-md border-t border-slate-200 py-2.5 px-4 sticky bottom-0 z-40">
+    <div class="max-w-6xl mx-auto overflow-x-auto custom-scrollbar flex items-center justify-start sm:justify-center space-x-2 text-[11px] font-bold text-slate-500">
+      <span class="text-slate-400 uppercase text-[9px] tracking-wider shrink-0 mr-1">Alur Aplikasi:</span>
+      <button onclick="navigateTo('screen-login')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">1. Login</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-beranda')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">2. Beranda</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-petunjuk')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">3. Petunjuk</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-tujuan')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">4. Tujuan</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-materi')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">5. Materi</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-aitutor')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">6. AI Tutor</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-latihan')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">7. Latihan</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-evaluasi')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">8. Evaluasi</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-hasil')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">9. Hasil</button>
+      <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 shrink-0"></i>
+      <button onclick="navigateTo('screen-profil')" class="flow-btn hover:text-brand-600 shrink-0 px-2 py-1">10. Profil</button>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // App State Management
+    const appState = {
+      user: {
+        nama: "Siswa",
+        kelas: "XI IPA 1"
+      },
+      currentScreen: 'screen-login',
+      navigationHistory: [],
+      essayAnswer: "",
+      essayFeedback: "",
+      essayScore: 0,
+      evaluasi: {
+        currentIdx: 0,
+        userAnswers: {},
+        questions: [
+          {
+            question: "1. Peristiwa perpindahan kalor yang tidak memerlukan medium perantara sama sekali dinamakan ....",
+            options: ["Konduksi", "Konveksi", "Radiasi", "Pemuaian"],
+            correct: 2
+          },
+          {
+            question: "2. Ketika dua benda yang suhunya berbeda dicampurkan, terjadi transfer energi termal hingga dicapai keseimbangan termal. Hal ini sesuai dengan hukum ....",
+            options: ["Hukum Newton", "Azas Black", "Hukum Pascal", "Hukum Boyle"],
+            correct: 1
+          },
+          {
+            question: "3. Besarnya kalor yang dibutuhkan untuk menaikkan suhu 1 kg zat sebesar 1°C disebut ....",
+            options: ["Kapasitas kalor", "Kalor jenis", "Kalor lebur", "Kalor laten"],
+            correct: 1
+          },
+          {
+            question: "4. Mengapa sendok logam yang dipakai mengaduk teh panas terasa ikut panas pada bagian tangkainya?",
+            options: [
+              "Terjadi perpindahan partikel logam secara konveksi",
+              "Kalor berpindah secara konduksi melalui partikel logam tanpa disertai perpindahan zatnya",
+              "Sinar radiasi dari teh menyinari sendok",
+              "Terjadi pemuaian volume teh panas"
+            ],
+            correct: 1
+          },
+          {
+            question: "5. Jika 1 kg air panas suhu 80°C dicampur dengan 1 kg air dingin suhu 20°C (kalor jenis sama), maka suhu akhir campuran (Tc) adalah ....",
+            options: ["40°C", "50°C", "60°C", "100°C"],
+            correct: 1
+          },
+          {
+            question: "6. Pertambahan panjang suatu benda padat saat dipanaskan dipengaruhi oleh beberapa faktor, KECUALI ....",
+            options: ["Panjang awal benda", "Koefisien muai panjang", "Perubahan suhu", "Massa jenis benda"],
+            correct: 3
+          },
+          {
+            question: "7. Energi termal yang berpindah dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah dinamakan ....",
+            options: ["Suhu", "Kalor", "Kapasitas panas", "Derajat panas"],
+            correct: 1
+          },
+          {
+            question: "8. Pemasangan sambungan rel kereta api sengaja diberi celah/jarak. Alasan ilmiah utama perancangan ini adalah ....",
+            options: [
+              "Menghemat bahan logam rel",
+              "Memberi ruang bagi rel untuk memuai di siang hari agar tidak melengkung",
+              "Memudahkan pembersihan rel",
+              "Mencegah terjadinya perpindahan kalor secara radiasi"
+            ],
+            correct: 1
+          },
+          {
+            question: "9. Air yang dipanaskan di dalam panci akan mendidih dan berputar naik-turun. Peristiwa aliran kalor ini disebut ....",
+            options: ["Konduksi", "Konveksi", "Radiasi", "Evaporasi"],
+            correct: 1
+          },
+          {
+            question: "10. Suhu normal tubuh manusia adalah 37°C. Jika diukur menggunakan skala Fahrenheit, nilainya adalah ....",
+            options: ["75.6 °F", "85.0 °F", "98.6 °F", "100.4 °F"],
+            correct: 2
+          }
+        ]
+      }
+    };
+
+    // Navigation Handler
+    function navigateTo(screenId) {
+      if (appState.currentScreen !== screenId) {
+        appState.navigationHistory.push(appState.currentScreen);
+      }
+      
+      // Hide all screens
+      document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+
+      // Show targeted screen
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.remove('hidden');
+        appState.currentScreen = screenId;
+      }
+
+      // Handle Header & Footer Visibility
+      const mainHeader = document.getElementById('main-header');
+      const mainFooter = document.getElementById('main-flow-nav');
+      
+      if (screenId === 'screen-login') {
+        mainHeader.classList.add('hidden');
+        mainFooter.classList.add('hidden');
+      } else {
+        mainHeader.classList.remove('hidden');
+        mainFooter.classList.remove('hidden');
+      }
+
+      // Update Header Titles
+      const screenTitles = {
+        'screen-beranda': 'Beranda Utama',
+        'screen-petunjuk': 'Petunjuk Penggunaan',
+        'screen-tujuan': 'Tujuan Pembelajaran',
+        'screen-materi': 'Materi Suhu & Kalor',
+        'screen-aitutor': 'AI Tutor Interaktif',
+        'screen-latihan': 'Latihan Soal Kritis',
+        'screen-evaluasi': 'Evaluasi Pembelajaran',
+        'screen-hasil': 'Hasil Belajar',
+        'screen-profil': 'Informasi Profil'
+      };
+      
+      document.getElementById('header-title').textContent = screenTitles[screenId] || 'AI-ITS';
+      window.scrollTo(0, 0);
+    }
+
+    function navigateBack() {
+      if (appState.navigationHistory.length > 0) {
+        const prev = appState.navigationHistory.pop();
+        navigateTo(prev);
+      } else {
+        navigateTo('screen-beranda');
+      }
+    }
+
+    // Login Form Submission
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const kelas = document.getElementById('input-kelas').value;
+
+      if (nama) {
+        appState.user.nama = nama;
+        appState.user.kelas = kelas;
+
+        // Update UI Badges
+        document.getElementById('welcome-user-name').textContent = nama;
+        document.getElementById('header-user-name').textContent = nama;
+        document.getElementById('header-user-class').textContent = kelas;
+        document.getElementById('user-initial').textContent = nama.charAt(0).toUpperCase();
+
+        document.getElementById('res-student-name').textContent = nama;
+        document.getElementById('res-student-class').textContent = kelas;
+
+        navigateTo('screen-beranda');
+      }
+    }
+
+    // Interactive Converter for Scale Material
+    function convertTemp() {
+      const c = parseFloat(document.getElementById('input-celcius').value) || 0;
+      const r = (4/5) * c;
+      const f = (9/5) * c + 32;
+      const k = c + 273.15;
+
+      document.getElementById('res-reamur').textContent = `${r.toFixed(1)} °R`;
+      document.getElementById('res-fahrenheit').textContent = `${f.toFixed(1)} °F`;
+      document.getElementById('res-kelvin').textContent = `${k.toFixed(2)} K`;
+    }
+
+    // Heat Calculation Q = m.c.dT
+    function calculateQ() {
+      const m = parseFloat(document.getElementById('calc-m').value) || 0;
+      const c = parseFloat(document.getElementById('calc-c').value) || 0;
+      const dt = parseFloat(document.getElementById('calc-dt').value) || 0;
+      const q = m * c * dt;
+      document.getElementById('res-q').textContent = `${q.toLocaleString('id-ID')} Joule`;
+    }
+
+    // Azas Black Tc Calculator
+    function simAzasBlack() {
+      const t1 = parseFloat(document.getElementById('black-t1').value) || 0;
+      const t2 = parseFloat(document.getElementById('black-t2').value) || 0;
+      const tc = (t1 + t2) / 2;
+      document.getElementById('res-tc').textContent = `${tc.toFixed(1)} °C`;
+    }
+
+    // Switch Sub-materi Tab
+    function switchMateriTab(tabName) {
+      document.querySelectorAll('.materi-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('.materi-tab').forEach(t => {
+        t.classList.remove('bg-white', 'text-brand-600', 'shadow');
+        t.classList.add('hover:text-slate-900');
+      });
+
+      const selectedContent = document.getElementById(`materi-${tabName}`);
+      const selectedTab = document.getElementById(`tab-${tabName}`);
+      
+      if (selectedContent && selectedTab) {
+        selectedContent.classList.remove('hidden');
+        selectedTab.classList.add('bg-white', 'text-brand-600', 'shadow');
+        selectedTab.classList.remove('hover:text-slate-900');
+      }
+    }
+
+    // AI Tutor Chat Handler
+    function handleSendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendChatMessage(text, 'user');
+      input.value = '';
+
+      setTimeout(() => {
+        let reply = "Pertanyaan yang bagus! Dalam fisika suhu dan kalor, fenomena tersebut berkaitan dengan perpindahan energi termal hingga terjadi kesetimbangan.";
+        const lower = text.toLowerCase();
+
+        if (lower.includes('sendok') || lower.includes('panas')) {
+          reply = "Sendok logam menjadi panas akibat perpindahan kalor secara **Konduksi**. Energi panas dari air berpindah lewat getaran partikel-partikel logam tanpa perpidahan zat padatnya.";
+        } else if (lower.includes('azas black') || lower.includes('campur')) {
+          reply = "Menurut **Azas Black**, kalor yang dilepas oleh benda bersuhu tinggi sama dengan kalor yang diterima oleh benda bersuhu rendah ($Q_{lepas} = Q_{terima}$).";
+        } else if (lower.includes('termometer')) {
+          reply = "Termometer bekerja berdasarkan sifat pemuaian zat cair (seperti raksa atau alkohol) yang mengembang saat menerima panas dari suhu lingkungan.";
+        }
+
+        appendChatMessage(reply, 'bot');
+      }, 400);
+    }
+
+    function askPreset(questionText) {
+      document.getElementById('chat-input').value = questionText;
+      handleSendChat(new Event('submit'));
+    }
+
+    function appendChatMessage(message, sender) {
+      const chatBox = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = `flex items-start space-x-3 ${sender === 'user' ? 'justify-end' : ''}`;
+
+      if (sender === 'user') {
+        div.innerHTML = `
+          <div class="bg-brand-600 text-white p-3 rounded-2xl shadow-sm max-w-md text-xs space-y-1">
+            <p>${message}</p>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 text-xs font-bold">
+            ${appState.user.nama.charAt(0).toUpperCase()}
+          </div>
+        `;
+      } else {
+        div.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center shrink-0 text-xs">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm max-w-md text-xs text-slate-700 space-y-1">
+            <p class="font-bold text-brand-600">AI Tutor:</p>
+            <p>${message}</p>
+          </div>
+        `;
+      }
+
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function clearChat() {
+      document.getElementById('chat-messages').innerHTML = `
+        <div class="flex items-start space-x-3">
+          <div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center shrink-0 text-xs">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm max-w-md text-xs text-slate-700 space-y-1">
+            <p class="font-bold text-brand-600">AI Tutor:</p>
+            <p>Chat telah dibersihkan. Silakan ajukan pertanyaan baru seputar Suhu dan Kalor!</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Critical Thinking Answer Checking
+    function checkCriticalAnswer() {
+      const text = document.getElementById('latihan-jawaban').value.trim();
+      const feedbackBox = document.getElementById('ai-latihan-feedback');
+      const feedbackText = document.getElementById('ai-latihan-text');
+      const rubrikScore = document.getElementById('ai-latihan-rubrik');
+
+      if (!text) {
+        alert("Silakan tuliskan jawaban analisis Anda terlebih dahulu!");
+        return;
+      }
+
+      appState.essayAnswer = text;
+      appState.essayScore = 90;
+      appState.essayFeedback = `
+        <strong>Analisis Berpikir Kritis Anda Sangat Baik!</strong><br>
+        Suhu akhir tidak selalu 55°C karena dipengaruhi oleh <strong>massa masing-masing air ($m_1$ dan $m_2$)</strong> serta kalor jenisnya ($c$). 
+        Sesuai dengan <strong>Azas Black ($Q_{lepas} = Q_{terima}$)</strong>, jika massa Gelas A lebih besar dari Gelas B, maka suhu akhir akan lebih cenderung mendekati 80°C.
+      `;
+
+      feedbackBox.classList.remove('hidden');
+      rubrikScore.textContent = `Skor Penilaian: ${appState.essayScore} / 100`;
+      feedbackText.innerHTML = appState.essayFeedback;
+
+      // Synchronize to Hasil Belajar
+      document.getElementById('res-student-essay-answer').textContent = appState.essayAnswer;
+      document.getElementById('res-student-essay-feedback').innerHTML = appState.essayFeedback;
+      document.getElementById('res-kritis-score').textContent = appState.essayScore;
+    }
+
+    // Evaluasi Quiz Handler (10 Soal)
+    function renderEvalQuestion() {
+      const q = appState.evaluasi.questions[appState.evaluasi.currentIdx];
+      document.getElementById('eval-progress').textContent = `Soal ${appState.evaluasi.currentIdx + 1} / ${appState.evaluasi.questions.length}`;
+      document.getElementById('eval-question-text').textContent = q.question;
+
+      // Render Number Navigation Buttons (1-10)
+      const numNavContainer = document.getElementById('eval-number-nav');
+      numNavContainer.innerHTML = '';
+      appState.evaluasi.questions.forEach((_, idx) => {
+        const isCurrent = idx === appState.evaluasi.currentIdx;
+        const isAnswered = appState.evaluasi.userAnswers[idx] !== undefined;
+        
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          appState.evaluasi.currentIdx = idx;
+          renderEvalQuestion();
+        };
+        btn.className = `w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center ${
+          isCurrent 
+            ? 'bg-brand-600 text-white ring-2 ring-brand-300' 
+            : isAnswered 
+            ? 'bg-emerald-500 text-white' 
+            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+        }`;
+        btn.textContent = idx + 1;
+        numNavContainer.appendChild(btn);
+      });
+
+      // Render Options
+      const container = document.getElementById('eval-options-container');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = appState.evaluasi.userAnswers[appState.evaluasi.currentIdx] === idx;
+        const optionBtn = document.createElement('button');
+        optionBtn.className = `w-full text-left p-3.5 rounded-xl border text-xs font-semibold transition flex items-center justify-between ${
+          isSelected ? 'bg-indigo-50 border-indigo-500 text-indigo-900' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
+        }`;
+        optionBtn.onclick = () => selectEvalOption(idx);
+        optionBtn.innerHTML = `
+          <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+          ${isSelected ? '<i class="fa-solid fa-circle-check text-indigo-600 text-sm"></i>' : ''}
+        `;
+        container.appendChild(optionBtn);
+      });
+
+      // Update Nav Buttons
+      document.getElementById('btn-eval-prev').disabled = appState.evaluasi.currentIdx === 0;
+      
+      const nextBtn = document.getElementById('btn-eval-next');
+      if (appState.evaluasi.currentIdx === appState.evaluasi.questions.length - 1) {
+        nextBtn.innerHTML = `Selesai & Lihat Hasil <i class="fa-solid fa-check ml-1"></i>`;
+        nextBtn.className = "px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition";
+      } else {
+        nextBtn.innerHTML = `Selanjutnya <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        nextBtn.className = "px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition";
+      }
+    }
+
+    function selectEvalOption(idx) {
+      appState.evaluasi.userAnswers[appState.evaluasi.currentIdx] = idx;
+      renderEvalQuestion();
+    }
+
+    function nextEvalQuestion() {
+      if (appState.evaluasi.currentIdx < appState.evaluasi.questions.length - 1) {
+        appState.evaluasi.currentIdx++;
+        renderEvalQuestion();
+      } else {
+        calculateFinalScore();
+        navigateTo('screen-hasil');
+      }
+    }
+
+    function prevEvalQuestion() {
+      if (appState.evaluasi.currentIdx > 0) {
+        appState.evaluasi.currentIdx--;
+        renderEvalQuestion();
+      }
+    }
+
+    function calculateFinalScore() {
+      let correct = 0;
+      appState.evaluasi.questions.forEach((q, idx) => {
+        if (appState.evaluasi.userAnswers[idx] === q.correct) {
+          correct++;
+        }
+      });
+
+      const total = appState.evaluasi.questions.length;
+      const score = Math.round((correct / total) * 100);
+
+      document.getElementById('res-final-score').textContent = score;
+      document.getElementById('res-correct-count').textContent = `${correct} Soal`;
+      document.getElementById('res-wrong-count').textContent = `${total - correct} Soal`;
+
+      const badge = document.getElementById('res-status-badge');
+      if (score >= 75) {
+        badge.textContent = "TUNTAS";
+        badge.className = "inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]";
+      } else {
+        badge.textContent = "PERLU REMIDIAL";
+        badge.className = "inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-[11px]";
+      }
+    }
+
+    // Initialize App Defaults
+    window.onload = function() {
+      renderEvalQuestion();
+      convertTemp();
+      calculateQ();
+      simAzasBlack();
+    };
+  </script>
+</body>
+</html>
